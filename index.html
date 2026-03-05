@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="en">
+
 <head>
 
 <meta charset="UTF-8">
@@ -17,10 +18,34 @@ background:#0e0e0e;
 color:white;
 }
 
+/* NAV */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:#0e0e0e;
+padding:20px;
+text-align:center;
+border-bottom:1px solid #222;
+z-index:10;
+}
+
+nav a{
+color:#aaa;
+margin:0 20px;
+text-decoration:none;
+font-size:16px;
+}
+
+nav a:hover{
+color:white;
+}
+
 /* HERO */
 
 .hero{
-height:100vh;
+height:90vh;
 display:flex;
 flex-direction:column;
 justify-content:center;
@@ -39,37 +64,6 @@ color:#aaa;
 font-size:20px;
 }
 
-.hero iframe{
-margin-top:40px;
-width:900px;
-height:500px;
-max-width:90%;
-border:none;
-}
-
-/* NAV */
-
-nav{
-position:fixed;
-top:0;
-width:100%;
-background:#0e0e0e;
-padding:20px;
-text-align:center;
-border-bottom:1px solid #222;
-}
-
-nav a{
-color:#aaa;
-margin:0 20px;
-text-decoration:none;
-font-size:16px;
-}
-
-nav a:hover{
-color:white;
-}
-
 /* SECTIONS */
 
 section{
@@ -85,11 +79,25 @@ border-bottom:1px solid #333;
 padding-bottom:10px;
 }
 
+/* VIDEO GRID */
+
+.reels{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(400px,1fr));
+gap:40px;
+}
+
+.video iframe{
+width:100%;
+height:260px;
+border:none;
+}
+
 /* PROJECT CARDS */
 
 .projects{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
 gap:30px;
 }
 
@@ -121,52 +129,6 @@ margin-top:0;
 color:#aaa;
 }
 
-/* ART GALLERY */
-
-.gallery{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
-}
-
-.gallery img{
-width:100%;
-cursor:pointer;
-border-radius:6px;
-transition:transform .2s;
-}
-
-.gallery img:hover{
-transform:scale(1.04);
-}
-
-/* LIGHTBOX */
-
-.lightbox{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:rgba(0,0,0,.9);
-display:none;
-align-items:center;
-justify-content:center;
-}
-
-.lightbox img{
-max-width:90%;
-max-height:90%;
-}
-
-/* ABOUT */
-
-.about{
-max-width:700px;
-color:#bbb;
-line-height:1.7;
-}
-
 /* FOOTER */
 
 footer{
@@ -176,6 +138,11 @@ border-top:1px solid #222;
 color:#666;
 }
 
+a{
+color:#7fb6ff;
+text-decoration:none;
+}
+
 </style>
 
 </head>
@@ -183,19 +150,43 @@ color:#666;
 <body>
 
 <nav>
+<a href="#reels">Demo Reels</a>
 <a href="#games">Games</a>
-<a href="#art">Artwork</a>
 <a href="#about">About</a>
 </nav>
 
 <div class="hero">
 
 <h1>Kellam Warren</h1>
-<p>Game Developer • Digital Artist • Animation</p>
-
-<iframe src="https://www.youtube.com/embed/YOUR_DEMOREEL_VIDEO" allowfullscreen></iframe>
+<p>Digital Production Arts • Game Development • Animation</p>
 
 </div>
+
+<section id="reels">
+
+<h2>Demo Reels</h2>
+
+<div class="reels">
+
+<div class="video">
+
+<h3>3D Modeling Demo Reel</h3>
+
+<iframe src="https://www.youtube.com/embed/YOUR_3D_REEL"></iframe>
+
+</div>
+
+<div class="video">
+
+<h3>Nuke X Composite</h3>
+
+<iframe src="https://www.youtube.com/embed/YOUR_NUKE_REEL"></iframe>
+
+</div>
+
+</div>
+
+</section>
 
 <section id="games">
 
@@ -205,15 +196,23 @@ color:#666;
 
 <div class="card">
 
-<img src="images/ascend.jpg">
+<img src="images/ascendagain.png">
 
 <div class="card-content">
 
 <h3>Ascend Again</h3>
 
 <p>
-A vertical climbing game built in Python using Pygame
-focused on timing, movement, and gravity mechanics.
+
+Game Jam entry created with Python and Pygame.
+Players climb a mysterious tower using timing,
+movement mechanics, and environmental navigation.
+
+</p>
+
+<p>
+Created during a game jam as a rapid prototype
+exploring vertical platform mechanics.
 </p>
 
 <a href="https://github.com/koalakellam">View Code</a>
@@ -221,55 +220,6 @@ focused on timing, movement, and gravity mechanics.
 </div>
 
 </div>
-
-<div class="card">
-
-<img src="images/avalon.jpg">
-
-<div class="card-content">
-
-<h3>Honor of Avalon</h3>
-
-<p>
-A fantasy exploration game inspired by Arthurian legend
-focusing on worldbuilding and player discovery.
-</p>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<img src="images/griz.jpg">
-
-<div class="card-content">
-
-<h3>Griz Ski</h3>
-
-<p>
-A physics-based skiing prototype exploring terrain interaction
-and responsive downhill movement.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="art">
-
-<h2>Artwork & Animation</h2>
-
-<div class="gallery">
-
-<img src="images/art1.jpg" onclick="openLightbox(this)">
-<img src="images/art2.jpg" onclick="openLightbox(this)">
-<img src="images/art3.jpg" onclick="openLightbox(this)">
-<img src="images/art4.jpg" onclick="openLightbox(this)">
 
 </div>
 
@@ -279,25 +229,14 @@ and responsive downhill movement.
 
 <h2>About</h2>
 
-<div class="about">
-
-<p>
+<p style="max-width:700px;color:#bbb;line-height:1.7">
 
 I am a digital artist and developer exploring animation,
 interactive media, and game design. My work combines
-art and programming to create engaging interactive
-experiences and experimental gameplay systems.
+visual storytelling with software development to create
+games, animations, and experimental interactive systems.
 
 </p>
-
-<p>
-
-Projects include game prototypes, animation studies,
-and creative software experiments.
-
-</p>
-
-</div>
 
 </section>
 
@@ -305,7 +244,7 @@ and creative software experiments.
 
 <p>
 
-Contact: [jkwarren@clemson.edu](mailto:jkwarren@clemson.edu)
+Contact: <a href="mailto:jkwarren@clemson.edu">[jkwarren@clemson.edu](mailto:jkwarren@clemson.edu)</a>
 
 <br><br>
 
@@ -315,22 +254,6 @@ GitHub: <a href="https://github.com/koalakellam">github.com/koalakellam</a>
 
 </footer>
 
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-<img id="lightbox-img">
-</div>
-
-<script>
-
-function openLightbox(img){
-document.getElementById("lightbox").style.display="flex";
-document.getElementById("lightbox-img").src=img.src;
-}
-
-function closeLightbox(){
-document.getElementById("lightbox").style.display="none";
-}
-
-</script>
-
 </body>
+
 </html>
